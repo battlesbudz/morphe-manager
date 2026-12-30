@@ -41,7 +41,7 @@ const val DEFAULT_BUNDLE_FILE = "patches-bundle.json"
 
 const val MORPHE_GITHUB_ORG = "MorpheApp"
 const val MORPHE_GITHUB_URL = "https://$GITHUB_HOST/$MORPHE_GITHUB_ORG"
-const val MANAGER_REPO_URL = "$MORPHE_GITHUB_URL/morphe-manager"
+const val MANAGER_REPO_URL = "https://github.com/battlesbudz/morphe-manager"
 const val SOURCE_REPO_URL = "$MORPHE_GITHUB_URL/morphe-patches"
 
 const val SOURCE_NAME = "Morphe Patches"
@@ -49,7 +49,7 @@ const val SOURCE_NAME = "Morphe Patches"
 /** Key the releases of [SOURCE_REPO_URL] are signed with, see PatchBundleSignature. */
 const val SOURCE_SIGNING_KEY = "g8Ys9leTu2yeixojeR35HrNkK6eOSLpA6nNIizRutqI="
 
-private const val MANAGER_RAW_URL = "https://$GITHUB_RAW_HOST/$MORPHE_GITHUB_ORG/morphe-manager/refs/heads"
+private const val MANAGER_RAW_URL = "https://$GITHUB_RAW_HOST/battlesbudz/morphe-manager/refs/heads"
 
 /** Raw GitHub URL for the stable manager release JSON (main branch). */
 const val MANAGER_RELEASE_JSON_URL = "$MANAGER_RAW_URL/main/app-release.json"

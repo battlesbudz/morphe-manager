@@ -541,7 +541,6 @@ private fun MorpheManager(vm: MainViewModel) {
                     homeViewModel.apps.triggerSwipeGestureHint()
                 }
             ),
-            targetStep(R.string.home_other_apps_action, R.string.onboarding_other_apps_desc, MainPage.APPS, TourTarget.OTHER_APPS),
             StepDef(
                 R.string.sources_management_title, R.string.onboarding_sources_desc,
                 getBounds = { onboardingState.navigationBounds[MainPage.SOURCES] },
@@ -627,7 +626,7 @@ private fun MorpheManager(vm: MainViewModel) {
                 val appInfoTriggerPackage by entry.savedStateHandle.getStateFlow<String?>("app_info_trigger_package", null)
                     .collectAsStateWithLifecycle()
 
-                // If opened from an FCM notification, trigger an update check.
+                // If opened from an update notification, trigger an update check.
                 // vm.pendingUpdateCheck is set in onNewIntent() and reset here after handling.
                 LaunchedEffect(vm.pendingUpdateCheck) {
                     if (vm.pendingUpdateCheck) {

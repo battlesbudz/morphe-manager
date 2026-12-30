@@ -60,7 +60,7 @@ class PostPatchPrompts(
 
     /**
      * Records the user's answer to the notification dialog, dismissal included, and sets up
-     * FCM topics or the update worker when notifications were granted.
+     * the update worker when notifications were granted.
      */
     fun onNotificationResult(granted: Boolean) {
         scope.launch {

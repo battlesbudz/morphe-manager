@@ -158,13 +158,6 @@ private fun PatchOptionGroups(
         }
     }
 
-    if (hasYoutubeMusic) {
-        AppPatchOptionsSection(
-            packageName = KnownApps.YOUTUBE_MUSIC,
-            icon = MaterialSymbols.Rounded.Library_music,
-            patchOptionsViewModel = patchOptionsViewModel
-        )
-    }
 }
 
 /**

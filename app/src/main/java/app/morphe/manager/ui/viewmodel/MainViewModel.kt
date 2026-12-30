@@ -25,8 +25,8 @@ class MainViewModel(
 ) : ViewModel() {
 
     /**
-     * Set by [app.morphe.manager.MainActivity.onNewIntent] when the user taps an FCM
-     * update notification. HomeScreen observes this via LaunchedEffect, triggers
+     * Set by [app.morphe.manager.MainActivity.onNewIntent] when the user taps an update
+     * notification. HomeScreen observes this via LaunchedEffect, triggers
      * an update check, then resets the flag back to false.
      */
     var pendingUpdateCheck by mutableStateOf(false)

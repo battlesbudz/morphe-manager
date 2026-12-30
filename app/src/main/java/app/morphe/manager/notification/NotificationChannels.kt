@@ -28,7 +28,7 @@ object NotificationChannels {
      * New patch releases. Keeps the ID of the channel both update kinds once shared, so whatever
      * the user set on it carries over to patches.
      */
-    const val PATCH_UPDATES = "morphe_fcm_updates"
+    const val PATCH_UPDATES = "morphe_patch_updates"
 
     /** The ongoing notification the foreground services of patching and installing hold. */
     const val PATCHER = "morphe-patcher-patching"
@@ -46,8 +46,7 @@ object NotificationChannels {
      */
     fun create(context: Context) {
         // Update channels use IMPORTANCE_HIGH so the notification shows as a heads-up and wakes
-        // the screen. FCM with "priority: high" delivers the message even in Doze mode via Google
-        // Play Services; IMPORTANCE_HIGH makes it visible
+        // the screen; WorkManager posts these updates during its background check.
         val managerChannel = channel(
             context,
             MANAGER_UPDATES,

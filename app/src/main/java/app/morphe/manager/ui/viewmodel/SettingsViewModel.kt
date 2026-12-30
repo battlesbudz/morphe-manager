@@ -98,7 +98,7 @@ class SettingsViewModel(
     /** Whether this device can patch in the embedded JVM at all. */
     val jvmRuntimeAvailable = jvmInstallation.isAvailable
 
-    /** True when Google Play Services is available; FCM handles notifications on these devices. */
+    /** Push delivery is disabled in this fork, so updates use WorkManager on every device. */
     val hasGms: Boolean get() = updateDelivery.hasGms
 
     /** True when POST_NOTIFICATIONS is granted (always true below Android 13). */
@@ -111,7 +111,7 @@ class SettingsViewModel(
 
     /**
      * Called when the user flips the manager prereleases switch.
-     * Syncs FCM topics and triggers the update check via [onCheckUpdate].
+     * Syncs background update checks and triggers the update check via [onCheckUpdate].
      */
     fun toggleManagerPrereleases(onCheckUpdate: () -> Unit) = viewModelScope.launch {
         prefs.useManagerPrereleases.update(!prefs.useManagerPrereleases.get())

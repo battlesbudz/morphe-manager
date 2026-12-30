@@ -692,7 +692,7 @@ class HomeApps(
 
         // Apps patched through "Other apps" and apps no source brings anymore are not in the
         // list, but still need cards so users can reinstall/uninstall/see updates
-        val allSlots = homeAppSlots(packages, installedApps)
+        val allSlots = youtubeOnlyHomeAppSlots(homeAppSlots(packages, installedApps))
 
         val visibleSlots = allSlots.filter { it.id !in homePrefs.hiddenPackages }
         val hiddenSlots = allSlots.filter { it.id in homePrefs.hiddenPackages }

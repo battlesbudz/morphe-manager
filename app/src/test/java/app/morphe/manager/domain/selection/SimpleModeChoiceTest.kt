@@ -81,6 +81,28 @@ class SimpleModeChoiceTest {
     }
 
     @Test
+    fun `YouTube simple mode always includes the four setup patches`() {
+        val defaults = listOf("Hide ads", "SponsorBlock", "Remove background playback restrictions", "MicroG support")
+            .map { patch(it, include = false) }
+        val youtubeTarget = target.copy(packageName = "com.google.android.youtube")
+
+        assertEquals(
+            SimpleChoice.Patches(mapOf(1 to defaults.mapTo(linkedSetOf()) { it.name }), allowIncompatible = false),
+            simpleModeChoice(listOf(bundle(1, defaults)), listOf(bundle(1, defaults)), null, youtubeTarget, false)
+        )
+    }
+
+    @Test
+    fun `curated defaults are not forced for another package`() {
+        val curated = patch("Hide ads", include = false)
+
+        assertEquals(
+            SimpleChoice.NothingByDefault,
+            simpleModeChoice(listOf(bundle(1, listOf(curated))), listOf(bundle(1, listOf(curated))), null, target.copy(packageName = "com.example.other"), false)
+        )
+    }
+
+    @Test
     fun `a disabled source takes no part`() {
         val disabled = bundle(1, listOf(patch("A")), enabled = false)
         val enabled = bundle(2, listOf(patch("B")))

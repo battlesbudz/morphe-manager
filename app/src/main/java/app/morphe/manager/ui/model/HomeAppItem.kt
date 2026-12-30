@@ -5,6 +5,7 @@
 
 package app.morphe.manager.ui.model
 
+import app.morphe.manager.util.KnownApps
 import android.content.pm.PackageInfo
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
@@ -194,6 +195,10 @@ fun homeAppSlots(packageName: String, records: List<InstalledApp>): List<HomeApp
         }
     }
 }
+
+/** Home cards offered by this single-purpose fork. */
+internal fun youtubeOnlyHomeAppSlots(slots: List<HomeAppSlot>): List<HomeAppSlot> =
+    slots.filter { it.packageName == KnownApps.YOUTUBE }
 
 /**
  * What queues this card for a batch run. A card that stands for an install queues that install,

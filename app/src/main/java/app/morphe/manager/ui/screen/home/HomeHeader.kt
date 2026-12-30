@@ -5,22 +5,29 @@
 
 package app.morphe.manager.ui.screen.home
 
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.animation.EnterExitState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.keyframes
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -36,7 +43,6 @@ import app.morphe.manager.ui.screen.shared.HeaderBar
 import app.morphe.manager.ui.screen.shared.LocalAccent
 import app.morphe.manager.ui.screen.shared.ListOptionsButton
 import app.morphe.manager.ui.screen.shared.ListReorder
-import app.morphe.manager.ui.screen.shared.MorpheWordmark
 import app.morphe.manager.ui.screen.shared.PageSubtitle
 import app.morphe.manager.ui.screen.shared.RefreshAction
 import app.morphe.manager.ui.screen.shared.ReorderHeaderActions
@@ -50,12 +56,12 @@ import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 
 /**
- * Heads the apps page with the Morphe wordmark. Its controls bring back the alerts swiped aside,
+ * Heads the apps page with the app name. Its controls bring back the alerts swiped aside,
  * while there are any, refresh the list on a TV, open its order and filter, patch an app the list
  * does not hold from its APK and search the list. While [reorder] is under way they give way to its
  * own, see [ReorderHeaderActions].
  *
- * @param wordmarkDecoration What the wordmark wears, see [MorpheWordmark].
+ * @param wordmarkDecoration Retained for the seasonal header decoration API.
  * @param editing Whether a selection is under way, which holds off the refresh and the list's options.
  * @param sortOpen Whether the list's options are docked under the list, which the button then closes.
  */
@@ -75,18 +81,25 @@ internal fun HomeHeader(
     tour: OnboardingState? = null
 ) {
     val appName = stringResource(R.string.app_name)
+    val context = LocalContext.current
+    val helperInstalled = remember {
+        try {
+            context.packageManager.getPackageInfo("app.morphe.android.gms", 0)
+            true
+        } catch (_: Exception) { false }
+    }
+    Column {
     HeaderBar(
         title = {
             // At the start of the room the controls leave it, as a page's title is
             Column(modifier = Modifier.fillMaxWidth()) {
-                MorpheWordmark(
-                    modifier = Modifier
-                        .height(WordmarkHeight)
-                        .semantics {
-                            heading()
-                            contentDescription = appName
-                        },
-                    decoration = wordmarkDecoration
+                Text(
+                    text = appName,
+                    style = MaterialTheme.typography.headlineSmall,
+                    modifier = Modifier.semantics {
+                        heading()
+                        contentDescription = appName
+                    }
                 )
                 if (reorder != null) PageSubtitle(reorder.subtitle)
             }
@@ -142,19 +155,23 @@ internal fun HomeHeader(
                 enabled = !editing
             )
 
-            TitleAction(
-                icon = MaterialSymbols.Rounded.File_open,
-                contentDescription = stringResource(R.string.home_other_apps_action),
-                onClick = onPatchFileClick,
-                style = TitleActionStyle.Accent,
-                modifier = Modifier.tourTarget(TourTarget.OTHER_APPS, tour)
-            )
         }
     )
+    if (!helperInstalled) {
+        Card(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
+            Column(modifier = Modifier.padding(16.dp)) {
+                Text(stringResource(R.string.microg_helper_title), style = MaterialTheme.typography.titleSmall)
+                Spacer(Modifier.height(4.dp))
+                Text(stringResource(R.string.microg_helper_body), style = MaterialTheme.typography.bodyMedium)
+                Spacer(Modifier.height(8.dp))
+                Button(onClick = {
+                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/MorpheApp/morphe-microg/releases/latest")))
+                }) { Text(stringResource(R.string.microg_helper_button)) }
+            }
+        }
+    }
+    }
 }
-
-/** Height of the wordmark, its descender included, which sets its letters at about a page title's size. */
-private val WordmarkHeight = 26.dp
 
 /**
  * Rings the bell as it arrives in [visibility], a swing to either side that dies away once it has

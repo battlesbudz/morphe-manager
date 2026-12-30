@@ -167,7 +167,6 @@ fun NotificationsSettings(settingsViewModel: SettingsViewModel = koinViewModel()
 
                 FoldingVisibility(visible = backgroundUpdateNotifications) {
                     Column {
-                        // FCM pushes updates as they land, so the polling interval only matters without GMS
                         if (!settingsViewModel.hasGms) {
                             UpdateIntervalSetting(
                                 selected = updateCheckInterval,

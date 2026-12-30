@@ -60,7 +60,7 @@ class UserMessages(
 
     /**
      * Shows [text] only while a Morphe screen is in focus, for work that also runs without one: an
-     * update check woken by an FCM push would otherwise leave it waiting for the app to come back.
+     * update check would otherwise leave it waiting for the app to come back.
      */
     fun showIfInForeground(@StringRes text: Int, vararg args: Any?) {
         if (ManagerApplication.isInForeground) show(text, *args)

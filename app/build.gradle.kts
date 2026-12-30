@@ -9,7 +9,6 @@ plugins {
     alias(libs.plugins.kotlin.parcelize)
     alias(libs.plugins.compose.compiler)
     alias(libs.plugins.devtools)
-    alias(libs.plugins.google.services)
     alias(libs.plugins.licensee)
     signing
 }
@@ -86,10 +85,6 @@ dependencies {
     implementation(libs.ktor.content.negotiation)
     implementation(libs.ktor.serialization)
 
-    // Firebase Cloud Messaging
-    implementation(platform(libs.firebase.bom))
-    implementation(libs.firebase.messaging)
-    implementation(libs.play.services.base)
 
     // Reorderable lists
     implementation(libs.reorderable)
@@ -262,7 +257,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "app.morphe.manager"
+        applicationId = "app.adfreetube.setup"
         minSdk = 26
 
         versionName = version.toString()

@@ -1,0 +1,46 @@
+name: Build Ad-Free Tube Setup
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  packages: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-build
+      - name: Run unit tests
+        uses: ./.github/actions/unit-tests
+      - name: Restore signing key
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+        run: |
+          echo "$KEYSTORE_B64" | base64 --decode > app/keystore.jks
+      - name: Assemble signed release
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEYSTORE_ENTRY_ALIAS: ${{ secrets.KEYSTORE_ENTRY_ALIAS }}
+          KEYSTORE_ENTRY_PASSWORD: ${{ secrets.KEYSTORE_ENTRY_PASSWORD }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: ./gradlew :app:assembleRelease --stacktrace
+      - name: Rename APK
+        run: mv app/build/outputs/apk/release/app-release.apk app/build/outputs/apk/release/ad-free-tube-setup-0.1.0.apk
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v6
+        with:
+          name: ad-free-tube-setup-0.1.0
+          path: app/build/outputs/apk/release/ad-free-tube-setup-0.1.0.apk
+      - name: Publish release
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view v0.1.0 >/dev/null 2>&1 && \
+            gh release upload v0.1.0 app/build/outputs/apk/release/ad-free-tube-setup-0.1.0.apk --clobber || \
+            gh release create v0.1.0 app/build/outputs/apk/release/ad-free-tube-setup-0.1.0.apk --title "Ad-Free Tube Setup 0.1.0" --notes "First fork release."

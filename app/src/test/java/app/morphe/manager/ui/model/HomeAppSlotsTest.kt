@@ -27,6 +27,13 @@ class HomeAppSlotsTest {
     private fun clone(currentPackageName: String) = record(currentPackageName, isClone = true)
 
     @Test
+    fun `fork home cards only include YouTube source package`() {
+        val slots = homeAppSlots(listOf(YOUTUBE, "com.reddit.frontpage"), emptyList())
+
+        assertEquals(listOf(YOUTUBE), youtubeOnlyHomeAppSlots(slots).map { it.packageName }.distinct())
+    }
+
+    @Test
     fun `an app nothing was patched from shows a single empty card`() {
         val slots = homeAppSlots(YOUTUBE, emptyList())
 

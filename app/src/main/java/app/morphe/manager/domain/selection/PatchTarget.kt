@@ -21,7 +21,8 @@ import app.morphe.patcher.patch.InstallerType
 data class PatchTarget(
     val installerType: InstallerType,
     val apkArchitecture: ApkArchitecture,
-    val ignoresRules: Boolean
+    val ignoresRules: Boolean,
+    val packageName: String? = null
 ) {
     fun defaultSelected(patch: PatchInfo) = patch.defaultSelected(installerType, apkArchitecture)
 

@@ -379,7 +379,7 @@ fun HomeScreen(
                     apps = HomeAppListUi(
                         visible = homeAppItems,
                         hidden = hiddenAppItems,
-                        leftOut = leftOutApps,
+                        leftOut = leftOutApps.filter { it.packageName == "com.google.android.youtube" },
                         installedAppsLoading = bundlePipelineLoading || homeViewModel.installedAppsLoading,
                         showGestureHint = showGestureHint,
                         sortMode = homeAppSortMode,
@@ -389,7 +389,7 @@ fun HomeScreen(
                         sourceGroups = homeAppSourceGroups,
                         // A queue nobody chose to keep yet is not stored, but selected apps still join it
                         batchQueuePending = savedBatchQueue != null || batchRun?.isPending == true,
-                        showMoreAppsCard = showMoreAppsCard
+                        showMoreAppsCard = false
                     ),
                     appActions = HomeAppActions(
                         onAppClick = homeViewModel::handleAppClick,

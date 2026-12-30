@@ -31,9 +31,7 @@ object KnownApps {
 
     /** All known app entries in display order. */
     val all: List<Entry> = listOf(
-        Entry(REDDIT,        "Reddit",        brandColor = 0xFFFF4500.toInt()),
-        Entry(YOUTUBE,       "YouTube",       brandColor = 0xFFFF0033.toInt()),
-        Entry(YOUTUBE_MUSIC, "YouTube Music", brandColor = 0xFFFF0000.toInt()),
+        Entry(YOUTUBE, "YouTube", brandColor = 0xFFFF0033.toInt()),
     )
 
     // Fast lookup map, built once at startup

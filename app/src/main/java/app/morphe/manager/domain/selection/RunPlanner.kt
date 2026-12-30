@@ -17,6 +17,7 @@ import app.morphe.manager.domain.repository.PatchSelectionRepository
 import app.morphe.manager.domain.repository.SourceMuteRepository
 import app.morphe.manager.domain.repository.withoutMutedSources
 import app.morphe.manager.patcher.patch.PatchBundleInfo
+import app.morphe.manager.util.KnownApps
 import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.contributingAt
 import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.toPatchSelection
 import app.morphe.manager.patcher.patch.installerTypeFor
@@ -117,7 +118,8 @@ internal fun simpleModeChoice(
         .filter { it.enabled }
         .map { bundle ->
             bundle to bundle.patchSequence(allowIncompatible)
-                .filter(target::defaultSelected)
+                .filter { it.defaultSelected(target.installerType, target.apkArchitecture) ||
+                    (target.packageName == KnownApps.YOUTUBE && it.name in YOUTUBE_SIMPLE_DEFAULTS) }
                 .mapTo(mutableSetOf()) { it.name }
         }
         .filter { [_, patches] -> patches.isNotEmpty() }
@@ -129,7 +131,8 @@ internal fun simpleModeChoice(
     // source does not list the version. One with no patches at all falls through
     allBundles.find { it.uid == chosenUid }?.let { chosen ->
         val patches = chosen.patchSequence(allowIncompatible = true)
-            .filter(target::defaultSelected)
+            .filter { it.defaultSelected(target.installerType, target.apkArchitecture) ||
+                (target.packageName == KnownApps.YOUTUBE && it.name in YOUTUBE_SIMPLE_DEFAULTS) }
             .mapTo(mutableSetOf()) { it.name }
         if (patches.isNotEmpty()) return SimpleChoice.Patches(mapOf(chosen.uid to patches), allowIncompatible = true)
     }
@@ -137,6 +140,13 @@ internal fun simpleModeChoice(
     if (withPatches.size > 1) return SimpleChoice.Choose(withPatches)
     return SimpleChoice.Patches(withPatches.associate { [bundle, patches] -> bundle.uid to patches }, allowIncompatible)
 }
+
+private val YOUTUBE_SIMPLE_DEFAULTS = setOf(
+    "Hide ads",
+    "SponsorBlock",
+    "Remove background playback restrictions",
+    "MicroG support",
+)
 
 /**
  * Decides how a single-app run goes on once it has its APK: which sources it takes, and whether
@@ -163,7 +173,8 @@ class RunPlanner(
         val target = PatchTarget(
             installerType = installerTypeFor(request.useMount),
             apkArchitecture = ApkArchitectureResolver.resolve(app, pm),
-            ignoresRules = expertMode && rootInstaller.isDeviceRooted() && prefs.ignoreInstallTargetRules.get()
+            ignoresRules = expertMode && rootInstaller.isDeviceRooted() && prefs.ignoreInstallTargetRules.get(),
+            packageName = app.packageName
         )
 
         // Everything this app has patches in, the sources it is kept from included: the expert

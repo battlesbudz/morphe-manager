@@ -18,24 +18,22 @@ import app.morphe.manager.domain.repository.PatchBundleRepository
  *
  * Manager and patch updates post on channels of their own, [NotificationChannels.MANAGER_UPDATES]
  * and [NotificationChannels.PATCH_UPDATES], so either can be muted in system settings without the
- * other, whatever the delivery source (FCM push or WorkManager background check).
+ * other, while WorkManager performs local background checks.
  *
  * | Method                          | Caller             | Description               |
  * |---------------------------------|--------------------|---------------------------|
- * | [showManagerUpdateNotification] | FCM / WorkManager  | New manager APK available |
- * | [showBundleUpdateNotification]  | FCM / WorkManager  | New patches available     |
+ * | [showManagerUpdateNotification] | WorkManager       | New manager APK available |
+ * | [showBundleUpdateNotification]  | WorkManager       | New patches available     |
  * | [showMountReplacedNotification] | Mount module boot  | Mounted app was replaced  |
  *
- * On GMS devices, FCM is the primary delivery path (bypasses Doze).
- * On non-GMS devices, WorkManager uses the same methods as a fallback.
+ * WorkManager uses the same methods for all devices.
  */
 class UpdateNotifications(private val context: Context) {
     private val notificationManager by lazy { context.getSystemService(NotificationManager::class.java) }
 
     /**
      * Post a notification that a new Morphe Manager version is available.
-     * Called from [app.morphe.manager.worker.UpdateCheckWorker] on non-GMS devices
-     * and from [app.morphe.manager.service.FcmService] on GMS devices.
+     * Called from [app.morphe.manager.worker.UpdateCheckWorker].
      *
      * The changelog action opens what the pending release changes, not the installed one.
      */
@@ -58,10 +56,9 @@ class UpdateNotifications(private val context: Context) {
 
     /**
      * Post a notification that new patch bundle updates are available.
-     * Called from [app.morphe.manager.worker.UpdateCheckWorker] on non-GMS devices
-     * and from [app.morphe.manager.service.FcmService] on GMS devices.
+     * Called from [app.morphe.manager.worker.UpdateCheckWorker].
      *
-     * The changelog action opens [bundleUid], the default source when FCM does not name one.
+     * The changelog action opens [bundleUid].
      */
     fun showBundleUpdateNotification(
         version: String? = null,

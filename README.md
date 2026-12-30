@@ -1,3 +1,5 @@
+> **Ad-Free Tube Setup** is a modified version of [Morphe Manager](https://github.com/MorpheApp/morphe-manager), distributed under GPL-3.0. This fork is not Morphe and is not affiliated with Google or YouTube. It guides you through patching YouTube on your phone from a clean APK that you supply; patching runs on your device.
+
 <div align="center"> 
 <picture>
     <source
