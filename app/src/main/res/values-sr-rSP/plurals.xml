@@ -52,6 +52,11 @@
         <item quantity="other">Додај %s извора</item>
     </plurals>
     <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">Извор %s није могао бити ажуриран</item>
+        <item quantity="few">%s извора није могло бити ажурирано</item>
+        <item quantity="other">%s извора није могло бити ажурирано</item>
+    </plurals>
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">Извори закрпа за %s апликацијy</item>
         <item quantity="few">Извори закрпа за %s апликацијe</item>
@@ -257,6 +262,11 @@
         <item quantity="other">%1$s · %2$d нових</item>
     </plurals>
     <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%1$s ново издање од %2$s</item>
+        <item quantity="few">%1$s нова издања од %2$s</item>
+        <item quantity="other">%1$s нових издања од %2$s</item>
+    </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d линк омогућен</item>
         <item quantity="few">%d линка омогућена</item>

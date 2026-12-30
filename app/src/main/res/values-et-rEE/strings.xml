@@ -708,7 +708,7 @@ Parandatud rakendust ei installita siia. Vali selle asemel selle seadme jaoks eh
     <string name="patcher_split_step_writing">Ühendatud APK kirjutamine</string>
     <string name="patcher_split_step_finalizing">Ühendatud APK viimistlemine</string>
     <string name="patcher_conflict_title">Paketi konflikt</string>
-    <string name="patcher_conflict_hint">Paigaldatud rakendus on allkirjastatud teise võtmeTerega, seega ei saa Android seda uuendada. Eemalda see esmalt. See kustutab rakenduse andmed</string>
+    <string name="patcher_conflict_hint">Paigaldatud rakendus on allkirjastatud teise võtmega, seega ei saa Android seda uuendada. Eemalda see esmalt. See kustutab rakenduse andmed</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
     <string name="patcher_conflict_other_key_hint">Paigaldatud rakendus näib olevat juba patchitud, kuid teise allkirjavõtme abil. Andmete säilitamiseks importige see võtme jaotisse %1$s ja patchige uuesti. Ilma võtmetta eemaldage rakendus esmalt. See kustutab selle andmed</string>
     <string name="patcher_conflict_newer_hint">Android ei saa asendada paigaldatud rakendust vanema versiooniga. Andmete säilitamiseks patchige sama või uuema versiooni või eemaldage rakendus esmalt</string>
@@ -914,13 +914,13 @@ Rakenduse eemaldamine kustutab kõik rakenduse andmed jäädavalt"</string>
     <string name="settings_appearance_outlines_description">Joonistab kaartide, paneelide ja nuppude ümber õhukese äärise</string>
     <string name="settings_appearance_glass">Klaasistiil</string>
     <string name="settings_appearance_blur">Hägu</string>
-    <string name="settings_appearance_glass_solid">Tahke</string>
+    <string name="settings_appearance_glass_solid">Läbipaistmatu</string>
     <string name="settings_appearance_glass_solid_description">Peidab päiste, ribade ja paneelide alt läbi keritava sisu</string>
     <!-- Glass that blurs what is behind it -->
-    <string name="settings_appearance_glass_frosted">Mähitud</string>
+    <string name="settings_appearance_glass_frosted">Hõimanud</string>
     <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
     <string name="settings_appearance_glass_liquid">Vedelik</string>
-    <string name="settings_appearance_glass_liquid_description">Kõverdab päiste, ribade ja paneelide alt läbi keritavat sisu nagu lens</string>
+    <string name="settings_appearance_glass_liquid_description">Kõverdab päiste, ribade ja paneelide alt läbi keritavat sisu nagu lins</string>
     <string name="settings_appearance_blur_description">Muudab päiste, ribade ja paneelide alt läbi keritava sisu hägusaks</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Rakenduse keel</string>

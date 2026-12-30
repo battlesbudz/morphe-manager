@@ -43,6 +43,10 @@
         <item quantity="other">Engadir %s fontes</item>
     </plurals>
     <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">Non se puido actualizar a fonte %s</item>
+        <item quantity="other">Non se puideron actualizar as fontes %s</item>
+    </plurals>
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">Fontes de parche para %s aplicación</item>
         <item quantity="other">Fontes de parche para %s aplicacións</item>
@@ -209,6 +213,10 @@
         <item quantity="other">%1$s · %2$d novos</item>
     </plurals>
     <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%1$s nova versión dende %2$s</item>
+        <item quantity="other">%1$s novas versións dende %2$s</item>
+    </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d enlace activado</item>
         <item quantity="other">%d enlaces activados</item>

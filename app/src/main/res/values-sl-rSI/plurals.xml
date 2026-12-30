@@ -61,6 +61,12 @@
         <item quantity="other">Dodaj %s virov</item>
     </plurals>
     <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">Vira %s ni bilo mogoče posodobiti</item>
+        <item quantity="two">%s virov ni bilo mogoče posodobiti</item>
+        <item quantity="few">%s virov ni bilo mogoče posodobiti</item>
+        <item quantity="other">%s virov ni bilo mogoče posodobiti</item>
+    </plurals>
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">Viri popravkov za %s aplikacijo</item>
         <item quantity="two">Viri popravkov za %s aplikaciji</item>
@@ -306,6 +312,12 @@
         <item quantity="other">%1$s · %2$d novih</item>
     </plurals>
     <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%1$s nova izdaja od %2$s</item>
+        <item quantity="two">%1$s novi izdaji od %2$s</item>
+        <item quantity="few">%1$s nove izdaje od %2$s</item>
+        <item quantity="other">%1$s novih izdaj od %2$s</item>
+    </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d omogočena povezava</item>
         <item quantity="two">%d omogočeni povezavi</item>

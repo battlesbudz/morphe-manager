@@ -50,6 +50,8 @@
     <!-- Home Screen - Update Notifications -->
     <string name="home_update_available">Đã có bản cập nhật Morphe mới</string>
     <string name="home_update_available_subtitle">Phiên bản mới đã sẵn sàng để được cài đặt</string>
+    <string name="home_whats_new_subtitle">Nhấn để xem có gì mới</string>
+    <string name="home_manager_update_failed_subtitle">Nhấn để xem lỗi xảy ra do đâu</string>
     <string name="home_blocked_source_title">Phát hiện nguồn vá bị chặn</string>
     <string name="home_blocked_source_subtitle">Bấm để xem chi tiết và xóa</string>
     <string name="home_metadata_errors_title">Một số nguồn vá không khả dụng</string>
@@ -62,6 +64,7 @@
     <string name="home_source_updates_subtitle">Nhấn để tải chúng xuống</string>
     <string name="home_repatch_available_subtitle">Các bản vá hoặc phiên bản ứng dụng mới</string>
     <string name="home_repatch_available_add_subtitle">Nhấn để thêm vào hàng chờ</string>
+    <string name="home_update_incomplete">Cập nhật chưa hoàn tất</string>
     <string name="home_update_error">Không thể cập nhật</string>
     <string name="home_update_error_subtitle">Đã xảy ra lỗi trong khi cập nhật nguồn</string>
     <string name="home_updating_sources">Đang cập nhật nguồn…</string>
@@ -271,6 +274,8 @@
     <string name="sources_signing_key_changed_local">Tệp không được ký bằng khóa mà nguồn này đã sử dụng trước đó. Để tin cậy tệp này, hãy xóa nguồn và thêm tệp một lần nữa</string>
     <string name="sources_release_incomplete_named">\'%s\' không được cập nhật vì bản phát hành mới nhất của nó không có bản vá nào mà Morphe có thể tải</string>
     <string name="sources_release_incomplete_local">Tệp không có bản vá nào mà Morphe có thể tải. Có khả năng tệp này được xây dựng mà không có hỗ trợ Android</string>
+    <string name="sources_signing_key_changed">Khóa ký đã thay đổi</string>
+    <string name="sources_signing_key_missing">Bản phát hành chưa được ký</string>
     <string name="sources_signing_key_trust_message">Bản phát hành mới nhất được ký bởi một khóa khác. Có thể nhà phát triển đã thay thế khóa của họ, hoặc ai đó khác đã xuất bản bản phát hành này. Chỉ tin cậy nếu nhà phát triển đã thông báo về khóa mới</string>
     <string name="sources_signing_key_trust_message_unsigned">Bản phát hành mới nhất không được ký. Có thể nhà phát triển đã ngừng ký các bản phát hành, hoặc ai đó khác đã xuất bản bản phát hành này. Chỉ tin cậy nếu nhà phát triển đã thông báo về điều này</string>
     <string name="sources_signing_key_trusted">Khóa đáng tin cậy</string>
@@ -416,6 +421,7 @@ Chọn nơi lấy tệp APK của nó"</string>
 Tốt nhất bạn nên chuyển sang &lt;b&gt;APK đầy đủ&lt;/b&gt; để vá tốt nhất"</string>
     <string name="home_split_apk_warning_pick_another">Chọn APK khác</string>
     <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
+    <string name="home_apk_download_another">Tải xuống APK khác</string>
     <string name="home_foreign_abi_warning_title">APK cho thiết bị khác</string>
     <string name="home_foreign_abi_warning_message">"APK này chỉ có mã native cho &lt;b&gt;%1$s&lt;/b&gt;, thiết bị này (&lt;b&gt;%2$s&lt;/b&gt;) không thể chạy được.
 
@@ -425,6 +431,7 @@ Tốt nhất bạn nên chuyển sang &lt;b&gt;APK đầy đủ&lt;/b&gt; để 
     <string name="morphe_experimental_app_version_dialog_message">"Phiên bản &lt;b&gt;%s&lt;/b&gt; hiện mới được hỗ trợ thử nghiệm.
 
 🔧 Ứng dụng có thể hoạt động chưa ổn định hoặc còn lỗi trong quá trình hoàn thiện bản vá cho phiên bản ứng dụng này"</string>
+    <string name="home_dialog_unsupported_version_dialog_title">Phiên bản không hỗ trợ</string>
     <string name="home_dialog_unsupported_version_dialog_description">Phiên bản APK này không được đề xuất. Tiếp tục có thể dẫn đến ứng dụng không hoạt động</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_dialog_unsupported_version_dialog_proceed">Vẫn tiếp tục</string>
@@ -701,7 +708,11 @@ Tốt nhất bạn nên chuyển sang &lt;b&gt;APK đầy đủ&lt;/b&gt; để 
     <string name="patcher_split_step_writing">Đang viết APK đã gộp</string>
     <string name="patcher_split_step_finalizing">Đang hoàn thiện APK đã gộp</string>
     <string name="patcher_conflict_title">Phát hiện xung đột</string>
+    <string name="patcher_conflict_hint">Ứng dụng đã cài đặt được ký bằng một khóa khác, nên Android không thể cập nhật. Hãy gỡ cài đặt trước. Việc này sẽ xóa dữ liệu của ứng dụng</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
+    <string name="patcher_conflict_other_key_hint">Ứng dụng đã cài đặt có vẻ như đã được vá, nhưng với một khóa ký khác. Để giữ lại dữ liệu, hãy nhập khóa đó vào %1$s và vá lại. Nếu không có khóa, hãy gỡ cài đặt ứng dụng trước. Thao tác này sẽ xóa dữ liệu của ứng dụng</string>
+    <string name="patcher_conflict_newer_hint">Android không thể thay thế ứng dụng đã cài đặt bằng một phiên bản cũ hơn. Hãy vá phiên bản tương đương hoặc mới hơn để giữ lại dữ liệu, hoặc gỡ cài đặt trước</string>
+    <string name="patcher_conflict_key_installed">Khóa đã cài đặt</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Được build cho %s, nên có thể không khởi chạy được ở đây. Hãy lưu lại để cài đặt trên thiết bị đó</string>
     <string name="patcher_installed_conflict_title">Cần phải gỡ cài đặt</string>
@@ -1164,6 +1175,7 @@ Kích thước hình ảnh phải như sau:
     <string name="installer_action_open_shizuku">Mở Shizuku</string>
     <string name="installer_hint_generic">Không thể cài đặt. Thử lại hoặc đổi sang trình cài đặt khác</string>
     <string name="installer_hint_conflict_system">Một ứng dụng hệ thống với tên gói này đã được cài đặt, và ứng dụng hệ thống không thể gỡ cài đặt. Hãy patch nó dưới một tên gói riêng, hoặc mount nó bằng quyền root</string>
+    <string name="installer_hint_conflict_elsewhere">Một bản sao được ký khác của ứng dụng này đã được cài đặt cho người dùng khác của thiết bị này hoặc trong một hồ sơ khác, chẳng hạn như hồ sơ công việc hoặc không gian riêng tư. Đó cũng có thể là một bản đã gỡ cài đặt nhưng vẫn giữ lại dữ liệu. Hãy xóa bản sao đó để tiếp tục</string>
     <string name="installer_hint_conflict_permissions">Các ứng dụng này chia sẻ quyền với ứng dụng này và có chữ ký khác: %s. Hãy gỡ cài đặt chúng, hoặc patch ứng dụng này dưới một tên gói riêng</string>
     <string name="installer_hint_conflict_permissions_unremovable">Các ứng dụng này chia sẻ quyền với ứng dụng này và được ký khác nhau: %s. Một số ứng dụng không thể gỡ cài đặt từ đây, vì vậy hãy vá ứng dụng này bằng một tên gói riêng biệt</string>
     <string name="installer_confirm_notification_title">Xác nhận cài đặt</string>
@@ -1172,8 +1184,10 @@ Kích thước hình ảnh phải như sau:
     <string name="installer_external_launched">Đang mở %s…</string>
     <string name="installer_external_timeout">%s không xác nhận cài đặt. Kiểm tra ứng dụng khác và thử lại</string>
     <string name="installer_external_success">%s báo đã cài đặt thành công</string>
+    <string name="installer_unavailable_badge">Trình cài đặt không khả dụng</string>
     <string name="installer_unavailable_message">Trình cài đặt mà bạn ưu tiên (%s) hiện đang không khả dụng. Hãy thử lại sau khi sửa lỗi hoặc chuyển sang dùng trình cài đặt tiêu chuẩn</string>
     <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
+    <string name="installer_unavailable_ready">Bạn có thể thử cài đặt lại</string>
     <string name="installer_choose_another">Chọn trình cài đặt khác</string>
     <string name="installer_play_store_warning_title">Cài đặt như được tải từ Cửa hàng Play?</string>
     <string name="installer_play_store_warning_message">Ứng dụng đã vá sẽ được ghi nhận là cài đặt từ Cửa hàng Play. Điều này có thể giúp các dịch vụ như Android Auto nhận diện chúng là một ứng dụng từ Cửa hàng Play, nhưng không đảm bảo sẽ hoạt động cho tất cả ứng dụng hoặc thiết bị.
@@ -1505,6 +1519,7 @@ Chi tiết: %2$s"</string>
     <string name="filter">Bộ lọc</string>
     <string name="group">Nhóm</string>
     <string name="reset">Đặt lại</string>
+    <string name="reset_all">Đặt lại tất cả</string>
     <string name="apply">Áp dụng</string>
     <string name="confirm">OK</string>
     <string name="warning">Cảnh báo</string>
@@ -1656,6 +1671,7 @@ Chi tiết: %2$s"</string>
     <string name="update_completed">Đã cài đặt bản cập nhật</string>
     <string name="install_update_manager_failed">Không thể cài đặt bản cập nhật</string>
     <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
+    <string name="manager_update_key_conflict">Morphe đã cài đặt được ký bằng một khóa khác, vì vậy Android không thể cập nhật. Hãy sao lưu nó trong %1$s, gỡ cài đặt, sau đó cài đặt phiên bản mới từ %2$s</string>
     <string name="installing_manager_update">Đang cài đặt bản cập nhật…</string>
     <string name="installing_manager_update_hint">Morphe sẽ đóng lại để hoàn tất cập nhật</string>
     <string name="downloading_manager_update">Đang tải bản cập nhật…</string>

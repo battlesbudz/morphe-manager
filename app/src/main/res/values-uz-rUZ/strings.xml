@@ -50,6 +50,8 @@
     <!-- Home Screen - Update Notifications -->
     <string name="home_update_available">Morphe\'da yangilanish mavjud</string>
     <string name="home_update_available_subtitle">Yangi versiya o‘rnatishga tayyor</string>
+    <string name="home_whats_new_subtitle">Yangi nimalar borligini ko\"rish uchun bosing</string>
+    <string name="home_manager_update_failed_subtitle">Xatolik sababini ko\"rish uchun bosing</string>
     <string name="home_blocked_source_title">Bloklangan patch manbasi aniqlandi</string>
     <string name="home_blocked_source_subtitle">Tekshirish va olib tashlash uchun bosing</string>
     <string name="home_metadata_errors_title"> patch manbalari mavjud emas</string>
@@ -62,6 +64,7 @@
     <string name="home_source_updates_subtitle">Ularni yuklab olish uchun bosing</string>
     <string name="home_repatch_available_subtitle">Yangi patchlar yoki ilova versiyalari</string>
     <string name="home_repatch_available_add_subtitle">Navbatga qo\'shish uchun bosing</string>
+    <string name="home_update_incomplete">Yangilash yakunlanmadi</string>
     <string name="home_update_error">Yangilanishda xatolik</string>
     <string name="home_update_error_subtitle">Manbalarni yangilashda xatolik yuzaga keldi</string>
     <string name="home_updating_sources">Manbalar yangilanmoqda…</string>
@@ -271,6 +274,8 @@
     <string name="sources_signing_key_changed_local">Fayl ushbu manba avval ishlatgan kalit bilan imzolanmagan. Unga ishonish uchun manbani o\'chirib, faylni qaytadan qo\'shing</string>
     <string name="sources_release_incomplete_named">\'%s\' yangilanmadi, chunki uning oxirgi versiyasida Morphe yuklay oladigan yamamalar yo\'q</string>
     <string name="sources_release_incomplete_local">Faylda Morphe yuklay oladigan yamamalar yo\'q. U katta ehtimol bilan Android qo\'llab-quvvatlanmasdan yaratilgan</string>
+    <string name="sources_signing_key_changed">Imzolash kaliti o\"zgardi</string>
+    <string name="sources_signing_key_missing">Reliz imzolanmagan</string>
     <string name="sources_signing_key_trust_message">Oxirgi versiya boshqa kalit bilan imzolangan. Yo dasturchi kalitini almashtirgan, yoki ushbu versiyani boshqa kimdir nashr etgan. Faqat dasturchi yangi kalit haqida e\'lon qilgan bo\'lsagina unga ishoning</string>
     <string name="sources_signing_key_trust_message_unsigned">Oxirgi versiya imzolanmagan. Yoki dasturchi versiyalarni imzolashni to\'xtatgan, yoki ushbu versiyani boshqa kimdir nashr qilgan. Faqat dasturchi buni e\'lon qilgan bo\'lsagina ishoning</string>
     <string name="sources_signing_key_trusted">Ishonchli kalit</string>
@@ -416,6 +421,7 @@ Uning APK faylini qayerdan olishni tanlang"</string>
 Eng yaxshi natijalar uchun ushbu ilova to‘liq &lt;b&gt;APK&lt;/b&gt;ni patchlashni tavsiya qiladi"</string>
     <string name="home_split_apk_warning_pick_another">Boshqa APKni tanlang</string>
     <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
+    <string name="home_apk_download_another">Boshqa APKni yuklab olish</string>
     <string name="home_foreign_abi_warning_title">Boshqa qurilma uchun APK</string>
     <string name="home_foreign_abi_warning_message">"Ushbu APK faqat &lt;b&gt;%1$s&lt;/b&gt; uchun mahalliy kodga ega, uni ushbu qurilma (&lt;b&gt;%2$s&lt;/b&gt;) ishga tushira olmaydi.
 
@@ -425,6 +431,7 @@ Patch qilingan ilova bu yerga o'rnatilmaydi. Buning o'rniga ushbu qurilma uchun 
     <string name="morphe_experimental_app_version_dialog_message">"&lt;b&gt;%s&lt;/b&gt; ning ushbu versiyasi erta eksperimental qo'llab-quvvatlashga ega.
 
 🔧 Patchlar ushbu ilova versiyasi uchun takomillashtirilguncha, ilovaning g'alati ishlashini yoki aniqlanmagan xatoliklarni kuting"</string>
+    <string name="home_dialog_unsupported_version_dialog_title">Qo\"llab-quvvatlanmaydigan versiya</string>
     <string name="home_dialog_unsupported_version_dialog_description">Bu APK tavsiya etilgan ilova versiyasi emas. Davom etish ilovaning ishlamasligiga olib kelishi mumkin</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_dialog_unsupported_version_dialog_proceed">Baribir davom etish</string>
@@ -436,6 +443,8 @@ Patch qilingan ilova bu yerga o'rnatilmaydi. Buning o'rniga ushbu qurilma uchun 
     <string name="home_dialog_unsupported_version_build_mismatch_description">Bu xuddi shu versiyaning boshqa qurilishi. Patchlar muayyan qurilishni talab qiladi</string>
     <string name="home_dialog_wrong_package_title">Noto\'g\'ri paket tanlangan</string>
     <string name="home_dialog_wrong_package_description">Tanlangan APK siz patch qilmoqchi bo\'lgan ilova uchun emas</string>
+    <string name="home_dialog_expected_package">Kutilayotgan paket</string>
+    <string name="home_dialog_selected_package">Tanlangan paket</string>
     <string name="home_outdated_patches_dialog_title">Patchlar eskirgan bo\'lishi mumkin</string>
     <string name="home_outdated_patches_dialog_message">Yangi patchlar mavjud, ammo hali yuklab olinmagan</string>
     <string name="home_outdated_patches_dialog_warning">Eskirgan patchlar bilan patchlash ilovaning buzilishiga olib kelishi mumkin</string>
@@ -699,7 +708,11 @@ Patch qilingan ilova bu yerga o'rnatilmaydi. Buning o'rniga ushbu qurilma uchun 
     <string name="patcher_split_step_writing">Birlashtirilgan APKni yozish</string>
     <string name="patcher_split_step_finalizing">Birlashtirilgan APKni yakunlash</string>
     <string name="patcher_conflict_title">Paketlar o‘rtasida ziddiyat</string>
+    <string name="patcher_conflict_hint">O\"rnatilgan ilova boshqa kalit bilan imzolangan, shuning uchun Android uni yangilay olmaydi. Avval uni o\"chirib tashlang. Bu uning ma\"lumotlarini o\"chiradi</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
+    <string name="patcher_conflict_other_key_hint">O‘rnatilgan ilova allaqachon patch qilingan ko‘rinadi, ammo imzo kaliti boshqacha. Ma’lumotlarni saqlab qolish uchun ushbu kalitni %1$s ga import qiling va qayta patch qiling. Kalitsiz, avval ilovani o‘chirib tashlang. Bu uning ma’lumotlarini o‘chiradi</string>
+    <string name="patcher_conflict_newer_hint">Android o‘rnatilgan ilovani eskiroq versiya bilan almashtira olmaydi. Ma’lumotlarni saqlab qolish uchun xuddi shu yoki yangiroq versiyani patch qiling yoki avval uni o‘chirib tashlang</string>
+    <string name="patcher_conflict_key_installed">O‘rnatilgan kalit</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">%s uchun yaratilgan, shuning uchun bu yerda ishga tushmasligi mumkin. Uni o\'sha qurilmaga o\'rnatish uchun saqlang</string>
     <string name="patcher_installed_conflict_title">O‘chirish talab qilinadi</string>
@@ -1161,6 +1174,7 @@ Tasvir o'lchamlari quyidagicha bo'lishi kerak:
     <string name="installer_action_open_shizuku">Shizuku ochish</string>
     <string name="installer_hint_generic">O\'rnatish muvaffaqiyatsiz yakunlandi. Yana urinib ko\'ring yoki boshqa o\'rnatuvchiga o\'ting</string>
     <string name="installer_hint_conflict_system">Ushbu paket nomli tizim ilovasi o\'rnatilgan va tizim ilovalarini o\'chirib bo\'lmaydi. Uni o\'zining paket nomi ostida patch qiling yoki root yordamida mount qiling</string>
+    <string name="installer_hint_conflict_elsewhere">Ushbu ilovaning boshqacha imzolangan nusxasi ushbu qurilmaning boshqa foydalanuvchisi uchun yoki boshqa profilga, masalan, ish profili yoki shaxsiy hududga o‘rnatilgan. Shuningdek, u ma‘lumotlari saqlangan holda o‘chirilgan nusxa bo‘lishi ham mumkin. Davom etish uchun o‘sha nusxani olib tashlang</string>
     <string name="installer_hint_conflict_permissions">Ushbu ilovalar ushbu ilova bilan ruxsatnomalarni baham ko\'radi va boshqacha imzolangan: %s. Ularni o\'chirib tashlang yoki ushbu ilovani o\'zining paket nomi ostida patch qiling</string>
     <string name="installer_hint_conflict_permissions_unremovable">Ushbu ilovalar ushbu ilova bilan ruxsatnomalarni baham ko\'radi va ular turlicha imzolangan: %s. Ba\'zilarini bu yerdan o\'chirib bo\'lmaydi, shuning uchun ushbu ilovani o\'zining paket nomi ostida patch qiling</string>
     <string name="installer_confirm_notification_title">O‘rnatishni tasdiqlang</string>
@@ -1169,8 +1183,10 @@ Tasvir o'lchamlari quyidagicha bo'lishi kerak:
     <string name="installer_external_launched">%s ochilmoqda…</string>
     <string name="installer_external_timeout">%s o‘rnatishni tasdiqlamadi. Iltimos, boshqa ilovani tekshiring va yana urinib ko‘ring</string>
     <string name="installer_external_success">%s muvaffaqiyatli o‘rnatilganini bildirdi</string>
+    <string name="installer_unavailable_badge">O‘rnatuvchi mavjud emas</string>
     <string name="installer_unavailable_message">Afzal ko‘rilgan o‘rnatuvchi (%s) hozirda mavjud emas. Muammoni bartaraf etib qayta urinishingiz yoki o‘rniga standart o‘rnatuvchidan foydalanishingiz mumkin.</string>
     <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
+    <string name="installer_unavailable_ready">O‘rnatishga qayta urinib ko‘rishingiz mumkin</string>
     <string name="installer_choose_another">Boshqa o\'rnatuvchini tanlang</string>
     <string name="installer_play_store_warning_title">Play Store sifatida o\'rnatishni xohlaysizmi?</string>
     <string name="installer_play_store_warning_message">O‘zgartirilgan ilova Google Play Do‘konidan o‘rnatilgan deb qayd etiladi. Bu Android Auto kabi xizmatlarga uni Play Do‘konidan ilova sifatida tan olishga yordam berishi mumkin, lekin har bir ilova yoki qurilma uchun kafolatlanmaydi. Xatti-harakatlar Android versiyasiga, ROM-ga, qurilma brendiga va ilovaga xos tekshiruvlarga qarab farq qilishi mumkin</string>
@@ -1500,6 +1516,7 @@ Ma’lumotlar: %2$s"</string>
     <string name="filter">Filtrlash</string>
     <string name="group">Guruh</string>
     <string name="reset">Qayta tiklash</string>
+    <string name="reset_all">Hammasini tiklash</string>
     <string name="apply">Qo\'llash</string>
     <string name="confirm">Yaxshi</string>
     <string name="warning">Diqqat</string>
@@ -1651,6 +1668,7 @@ Ma’lumotlar: %2$s"</string>
     <string name="update_completed">Yangilanish o‘rnatildi</string>
     <string name="install_update_manager_failed">Yangilanishni o‘rnatishda xatolik</string>
     <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
+    <string name="manager_update_key_conflict">O‘rnatilgan Morphe boshqa kalit bilan imzolangan, shuning uchun Android uni yangilay olmaydi. Uni %1$s ga zaxira nusxasini oling, o‘chirib tashlang, so‘ngra %2$s dan yangi versiyani o‘rnating</string>
     <string name="installing_manager_update">Yangilanish o‘rnatilmoqda…</string>
     <string name="installing_manager_update_hint">Yangilanishni yakunlash uchun Morphe yopiladi</string>
     <string name="downloading_manager_update">Yangilanish yuklanmoqda…</string>

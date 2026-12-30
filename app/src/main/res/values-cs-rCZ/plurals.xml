@@ -61,6 +61,12 @@
         <item quantity="other">Přidat %s zdroje</item>
     </plurals>
     <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">Zdroj %s se nepodařilo aktualizovat</item>
+        <item quantity="few">Zdroje %s se nepodařilo aktualizovat</item>
+        <item quantity="many">%s zdrojů nešlo aktualizovat</item>
+        <item quantity="other">%s zdrojů nešlo aktualizovat</item>
+    </plurals>
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">Zdroje záplat pro %s aplikaci</item>
         <item quantity="few">Zdroje záplat pro %s aplikace</item>
@@ -306,6 +312,12 @@
         <item quantity="other">%1$s · %2$d nových</item>
     </plurals>
     <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%1$s nová verze od %2$s</item>
+        <item quantity="few">%1$s nové verze od %2$s</item>
+        <item quantity="many">%1$s nových verzí od %2$s</item>
+        <item quantity="other">%1$s nových verzí od %2$s</item>
+    </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d povolený odkaz</item>
         <item quantity="few">%d povolené odkazy</item>

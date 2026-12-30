@@ -52,6 +52,11 @@
         <item quantity="other">Pievienot %s avotu</item>
     </plurals>
     <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="zero">%s avendus neizdevās atjaunināt</item>
+        <item quantity="one">%s avodu neizdevās atjaunināt</item>
+        <item quantity="other">%s avendus neizdevās atjaunināt</item>
+    </plurals>
     <plurals name="home_app_patch_sources_title">
         <item quantity="zero">Lāpīšanas avoti %s lietotnēm</item>
         <item quantity="one">Lāpīšanas avoti %s lietotnei</item>
@@ -257,6 +262,11 @@
         <item quantity="other">%1$s · %2$d jaunas</item>
     </plurals>
     <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="zero">%1$s jauni izlaidumi kopš %2$s</item>
+        <item quantity="one">%1$s jauns izlaidums kopš %2$s</item>
+        <item quantity="other">%1$s jauni izlaidumi kopš %2$s</item>
+    </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="zero">%d saites iespējotas</item>
         <item quantity="one">%d saite iespējota</item>

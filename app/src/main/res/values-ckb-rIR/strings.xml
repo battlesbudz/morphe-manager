@@ -50,6 +50,8 @@
     <!-- Home Screen - Update Notifications -->
     <string name="home_update_available">Morphe نوێکردنەوە بەردەستە</string>
     <string name="home_update_available_subtitle">وەشانی نوێ ئامادەیە بۆ دابەزاندن</string>
+    <string name="home_whats_new_subtitle">کلیک بکە بۆ بینینی ئەوەی چی نوێیە</string>
+    <string name="home_manager_update_failed_subtitle">کلیک بکە بۆ بینینی ئەوەی چی هەڵەی ڕوویداوە</string>
     <string name="home_blocked_source_title">سەرچاوەی پاتچ بلۆککراو دۆزراوەتەوە</string>
     <string name="home_blocked_source_subtitle">دایبگرە بۆ پێداچوونەوە و سڕینەوە</string>
     <string name="home_metadata_errors_title">هەندێک سەرچاوەی پاتچ دەردەست نین</string>
@@ -62,6 +64,7 @@
     <string name="home_source_updates_subtitle">کلیک بکە بۆ داگرتنیان</string>
     <string name="home_repatch_available_subtitle">پاتچە نوێیەکان یان وەشانەکانی ئەپ</string>
     <string name="home_repatch_available_add_subtitle">کلیک بکە بۆ زیادکردن بە ڕیزبەندی</string>
+    <string name="home_update_incomplete">نوێکردنەوە تەواو نەبووە</string>
     <string name="home_update_error">نوێکردنەوە شکستس هێنا</string>
     <string name="home_update_error_subtitle">لەکاتی ئەپدەیتکردنەوەی سەرچاوەکان هەڵەیەک ڕویدا</string>
     <string name="home_updating_sources">نوێکردنەوەی سەرچاوەکان...</string>
@@ -271,6 +274,8 @@
     <string name="sources_signing_key_changed_local">فایلەکە بەو کلیلە واژۆ نەکراوە کە ئەم سەرچاوەیە پێشتر بەکارهێنابووە. بۆ متمانەپێکردنی، سەرچاوەکە بسڕەوە و دووبارە فایلەکە زیاد بکە</string>
     <string name="sources_release_incomplete_named">\'%s\' نوێ نەکراوە چونکە نوێترین وەشانەکەی هیچ چاککردنەوەیەکی تێدا نییە کە Morphe بتوانێت لایبەرێت</string>
     <string name="sources_release_incomplete_local">فایلەکە هیچ چاککردنەوەیەکی تێدا نییە کە Morphe بتوانێت لایبەرێت. ئەگەری زۆرە بێ پشتیوانیکردنی Android دروست کرابێت</string>
+    <string name="sources_signing_key_changed">کلیلی واژۆکردن گۆڕاوە</string>
+    <string name="sources_signing_key_missing">بۆردانە واژۆ نەکراوە</string>
     <string name="sources_signing_key_trust_message">دوایین وەشان بە کلیلێکی جیاواز واژۆکراوە. یان گەشەپێدەر کلیلەکەی گۆڕیوە، یان کەسێکی تر ئەم وەشانەی بڵاو کردووەتەوە. تەنها متمانەی پێ بکە ئەگەر گەشەپێدەر کلیلێکی نوێی ڕاگەیاندبێت</string>
     <string name="sources_signing_key_trust_message_unsigned">دەرچوونی نوێترین واژۆ نەکراوە. یان گەشەپێدەر واژۆکردنی دەرچوونەکانی ڕاگرتین، یان کەسێکی تر ئەم دەرچوونەی بڵاوکردووەتەوە. تەنها ئەگەر گەشەپێدەر ڕایگەیاند، متمانەی پێ بکە</string>
     <string name="sources_signing_key_trusted">کلیلێکی جێی متمانەیە</string>
@@ -417,6 +422,7 @@
  بۆ باشترین ئەنجام، ئەم ئەپە پێشنیاری پینەکردنی &lt;b&gt;full APK&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">هەڵبژاردنی APKێکی تر</string>
     <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
+    <string name="home_apk_download_another">داگرتنی APKیەکی تر</string>
     <string name="home_foreign_abi_warning_title">APK بۆ ئامێرێکی تر</string>
     <string name="home_foreign_abi_warning_message">"ئەم APKـە تەنها کۆدی ناتڤ بۆ &lt;b&gt;%1$s&lt;/b&gt; هەیە، کە ئەم ئامێرە (&lt;b&gt;%2$s&lt;/b&gt;) ناتوانێت ڕەوی بکات.
 
@@ -426,6 +432,7 @@
     <string name="morphe_experimental_app_version_dialog_message">"ئەم وەشانەی &lt;b&gt;%s&lt;/b&gt; پاڵپشتی ئەزموونی سەرەتایی هەیە.
 
 🔧 چاوەڕێی هەڵسوکەوتی نائاسایی ئەپەکە یان هەڵەی نەناسراو بکە کاتێک پاتچەکان بۆ ئەم وەشانەی ئەپەکە باشتر دەکرێن"</string>
+    <string name="home_dialog_unsupported_version_dialog_title">وەشانی پشتگیری نەکراو</string>
     <string name="home_dialog_unsupported_version_dialog_description">ئەم APK وەشانێکی ئەپی پێشنیارکراو نیە. لەوانەیە بەردەوامبوون ببێتە هۆی ئەپێکی کارا نەکراو</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_dialog_unsupported_version_dialog_proceed">هەرچۆنێک بێت بەردەوام بە</string>
@@ -702,7 +709,11 @@
     <string name="patcher_split_step_writing">نووسینی APKی ئاوێتەکراو</string>
     <string name="patcher_split_step_finalizing">کۆتاییهێنان بە APK ی تێکەڵکراو</string>
     <string name="patcher_conflict_title">ناکۆکی پاکەت</string>
+    <string name="patcher_conflict_hint">ئەپڵیکەیشنی دامەزراوەکە بە کلیلێکی جیاواز واژۆ کراوە، بۆیە ئەندرۆید ناتوانێت نوێی بکاتەوە. سەرەتا سڕی بکەرەوە. ئەمە داتاکانی ئەپەکە دەسڕێتەوە</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
+    <string name="patcher_conflict_other_key_hint">ئەپڵیکەیشنی دامەزراو پێشتر پاتچ کراوە، بەڵام بە کلیلێکی واژۆکردنی جیاواز. بۆ پاراستنی داتاکانی، ئەو کلیلە لە %1$s ئیمپۆرت بکە و دووبارە پاتچی بکەرەوە. بەبێ کلیلەکە، سەرەتا ئەپڵیکەیشنەکە بسڕەوە. ئەمە داتاکانی دەسڕێتەوە</string>
+    <string name="patcher_conflict_newer_hint">ئاندڕۆید ناتوانێت ئەپڵیکەیشنی دامەزراو بە وەشانێکی کۆنتر جێگەیبگڕێتەوە. هەمان وەشان یان وەشانێکی نوێتر پاتچ بکە بۆ پاراستنی داتاکانی، یان سەرەتا بسڕەوە</string>
+    <string name="patcher_conflict_key_installed">کلیلی دامەزراو</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">بۆ %s دروستکراوە، بۆیە ڕەنگە لێرە دەستپێنەکات. بۆ ئەوەی لەسەر ئەو ئامێرە دایبنێیت، پاشکەوتی بکە</string>
     <string name="patcher_installed_conflict_title">سڕینەوەی دامەزراندن پێویستە</string>
@@ -1164,6 +1175,7 @@ morphe_header_custom_dark.png
     <string name="installer_action_open_shizuku">کردنەوەی Shizuku</string>
     <string name="installer_hint_generic">دامەزراندنەکە سەرکەوتوو نەبوو. دووبارە هەوڵ بدەرەوە یان بگۆڕە بۆ دامەزراندنێکی تر</string>
     <string name="installer_hint_conflict_system">ئەپێکی سیستەم بەم ناوە پکیجە دامەزراوە، و ئەپەکانی سیستەم ناتوانرێن بسڕێنەوە. پاتچی بکە بەناوی پکیجێکی تایبەت بە خۆی، یان بە root مۆنتی بکە</string>
+    <string name="installer_hint_conflict_elsewhere">کۆپییەکی جیاوازی واژۆکراوی ئەم ئەپڵیکەیشنە بۆ بەکارهێنەرێکی تری ئەم ئامێرە یان لە پرۆفایلێکی تر دامەزراوە، وەک پرۆفایلی کار یان شوێنی تایبەت. هەروەها ڕەنگە یەکێک بێت کە سڕاوەتەوە بەڵام داتاکانی پارێزراون. ئەو کۆپییە بسڕەوە بۆ بەردەوامبوون</string>
     <string name="installer_hint_conflict_permissions">ئەم ئەپانە مۆڵەتەکانیان لەگەڵ ئەم ئەپە هاوبەشە و بە شێوەیەکی جیاواز واژۆ کراون: %s. ئەوان بسڕەوە، یان ئەم ئەپە پاتچ بکە بەناوی پکیجێکی تایبەت بە خۆی</string>
     <string name="installer_hint_conflict_permissions_unremovable">ئەم ئەپڵیکەیشنانە مۆڵەتیت لەگەڵ ئەم ئەپە دابەش دەکەن و بە شێوەیەکی جیاواز واژۆ کراون: %s. هەندێکیان ناتوانرێت لە لێرەوە بسڕێنەوە، بۆیە ئەم ئەپە لەژێر ناوێکی پاکێجی تایبەت بە خۆی پاتچ بکە</string>
     <string name="installer_confirm_notification_title">پشتڕاستکردنەوەی دامەزراندن</string>
@@ -1172,8 +1184,10 @@ morphe_header_custom_dark.png
     <string name="installer_external_launched">کردنەوەی %s…</string>
     <string name="installer_external_timeout">%s دامەزراندنەکەی پشتڕاست نەکردەوە. سەیری ئەپەکەی تر بکە و دووبارە هەوڵ بدەرەوە</string>
     <string name="installer_external_success">%s ڕایگەیاند کە دامەزراندنەکە بە سەرکەوتوویی ئەنجامدرا</string>
+    <string name="installer_unavailable_badge">دامەزراو بەردەست نییە</string>
     <string name="installer_unavailable_message">دامەزراندنی دڵخوازی تۆ (%s) لە ئێستادا بەردەست نییە. دەتوانیت کێشەکە چارەسەر بکەیت و دووبارە هەوڵ بدەیت، یان لەجیاتی ئەوە دامەزراندنی ستاندارد بەکاربهێنیت</string>
     <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
+    <string name="installer_unavailable_ready">دەتوانیت هەوڵی دووبارەی دامەزراندن بدەیتەوە</string>
     <string name="installer_choose_another">دابەزێنەرێکی تر هەڵبژێرە</string>
     <string name="installer_play_store_warning_title">وەک Play Store دامەزرێنرێت؟</string>
     <string name="installer_play_store_warning_message">ئەپڵیکەیشنی پاتچکراو وەک ئەوە تۆمار دەکرێت کە لە Google Play Store دامەزراوە. ئەمە دەتوانێت یارمەتی خزمەتگوزارییەکانی وەک Android Auto بدات بۆ ناسینەوەی وەک ئەپڵیکەیشنێکی Play Store، بەڵام بۆ هەموو ئەپڵیکەیشن یان ئامێرێک گەرەنتی ناکرێت. ڕەفتارەکە بەپێی وەشانی Android، ROM، براندی ئامێرەکە، و پشکنینە تایبەتییەکانی ئەپڵیکەیشنەکە دەگۆڕێت</string>
@@ -1503,6 +1517,7 @@ morphe_header_custom_dark.png
     <string name="filter">پاڵاویکردن</string>
     <string name="group">گرووپ</string>
     <string name="reset">سەرەتایشکردنەوە</string>
+    <string name="reset_all">سەرکەوتنی هەموو</string>
     <string name="apply">جێبەجێکردن</string>
     <string name="confirm">پشتڕاستکردنەوە</string>
     <string name="warning">ئاگاداری</string>
@@ -1654,6 +1669,7 @@ morphe_header_custom_dark.png
     <string name="update_completed">نوێکردنەوەکە دامەزرا</string>
     <string name="install_update_manager_failed">دامەزراندنی نوێکردنەوەکە سەرکەوتوو نەبوو</string>
     <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
+    <string name="manager_update_key_conflict">Morphe ی دامەزراو بە کلیلێکی جیاواز واژۆ کراوە، بۆیە ئەندرۆید ناتوانێت نوێی بکاتەوە. لە %1$s پشتکەیت بکە، پاشان لایببە و وەشانە نوێیەکە لە %2$s دامەزرێنە</string>
     <string name="installing_manager_update">دامەزراندنی نوێکردنەوە…</string>
     <string name="installing_manager_update_hint">Morphe دادەخرێت بۆ تەواوکردنی نوێکردنەوەکە</string>
     <string name="downloading_manager_update">داگرتنی نوێکردنەوە…</string>

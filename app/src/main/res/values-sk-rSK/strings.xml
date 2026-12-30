@@ -50,6 +50,8 @@
     <!-- Home Screen - Update Notifications -->
     <string name="home_update_available">Je dostupná aktualizácia Morphe</string>
     <string name="home_update_available_subtitle">Nová verzia je pripravená na inštaláciu</string>
+    <string name="home_whats_new_subtitle">Ťuknite a zistite, čo je nové</string>
+    <string name="home_manager_update_failed_subtitle">Ťuknite a zistite, čo šlo zle</string>
     <string name="home_blocked_source_title">Zistený blokovaný zdroj záplat</string>
     <string name="home_blocked_source_subtitle">Ťuknite na položku a skontrolujte a odstráňte ju</string>
     <string name="home_metadata_errors_title">Niektoré zdroje záplat nie sú dostupné</string>
@@ -62,6 +64,7 @@
     <string name="home_source_updates_subtitle">Ťuknutím ich stiahnete</string>
     <string name="home_repatch_available_subtitle">Nové záplaty alebo verzie aplikácií</string>
     <string name="home_repatch_available_add_subtitle">Ťuknite na pridanie do fronty</string>
+    <string name="home_update_incomplete">Aktualizácia nedokončená</string>
     <string name="home_update_error">Aktualizácia zlyhala</string>
     <string name="home_update_error_subtitle">Pri aktualizácii zdrojov došlo k chybe</string>
     <string name="home_updating_sources">Aktualizácia zdrojov…</string>
@@ -271,6 +274,8 @@
     <string name="sources_signing_key_changed_local">Súbor nie je podpísaný kľúčom, ktorý tento zdroj používal predtým. Ak mu chcete dôverovať, odstráňte zdroj a pridajte súbor znova</string>
     <string name="sources_release_incomplete_named">\'%s\' nebola aktualizovaná, pretože jej najnovšia verzia neobsahuje žiadne záplaty, ktoré by mohla Morphe načítať</string>
     <string name="sources_release_incomplete_local">Súbor neobsahuje žiadne záplaty, ktoré by mohla Morphe načítať. Pravdepodobne bol vytvorený bez podpory pre Android</string>
+    <string name="sources_signing_key_changed">Kľúč podpisu sa zmenil</string>
+    <string name="sources_signing_key_missing">Verzia nie je podpísaná</string>
     <string name="sources_signing_key_trust_message">Najnovšia verzia je podpísaná iným kľúčom. Buď vývojár vymenil svoj kľúč, alebo túto verziu zverejnil niekto iný. Dôverujte jej len v prípade, ak vývojár oznámil nový kľúč</string>
     <string name="sources_signing_key_trust_message_unsigned">Najnovšia verzia nie je podpísaná. Buď vývojár prestal verzie podpisovať, alebo túto verziu zverejnil niekto iný. Dôverujte jej len v prípade, ak to vývojár oznámil</string>
     <string name="sources_signing_key_trusted">Dôveryhodný kľúč</string>
@@ -416,6 +421,7 @@ Vyberte, odkiaľ má aplikácia stiahnuť APK"</string>
 Pre najlepšie výsledky sa odporúča záplatovať &lt;b&gt;úplný APK&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">Vyberte iný APK</string>
     <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
+    <string name="home_apk_download_another">Stiahnuť iný APK</string>
     <string name="home_foreign_abi_warning_title">APK pre iné zariadenie</string>
     <string name="home_foreign_abi_warning_message">"Tento APK obsahuje natívny kód iba pre &lt;b&gt;%1$s&lt;/b&gt;, ktorý toto zariadenie (&lt;b&gt;%2$s&lt;/b&gt;) neumie spustiť.
 
@@ -425,6 +431,7 @@ Upravená aplikácia sa sem nenainštaluje. Vyberte namiesto toho APK vytvorený
     <string name="morphe_experimental_app_version_dialog_message">"Táto verzia &lt;b&gt;%s&lt;/b&gt; má skorú experimentálnu podporu.
 
 🔧 Počítajte so zvláštnym správaním aplikácie alebo neidentifikovanými chybami, kým sa záplaty pre túto verziu aplikácie nedopracujú"</string>
+    <string name="home_dialog_unsupported_version_dialog_title">Nepodporovaná verzia</string>
     <string name="home_dialog_unsupported_version_dialog_description">Tento APK súbor nie je odporúčanou verziou aplikácie. Ak budete pokračovať môže to viesť k nefunkčnej aplikácii</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_dialog_unsupported_version_dialog_proceed">Pokračovať napriek tomu</string>
@@ -701,7 +708,11 @@ Upravená aplikácia sa sem nenainštaluje. Vyberte namiesto toho APK vytvorený
     <string name="patcher_split_step_writing">Zapisujem zlúčené APK</string>
     <string name="patcher_split_step_finalizing">Finalizujem zlúčené APK</string>
     <string name="patcher_conflict_title">Konflikt balíkov</string>
+    <string name="patcher_conflict_hint">Inštalovaná aplikácia je podpísaná iným kľúčom, takže ju Android nemôže aktualizovať. Najprv ju odinštalujte. Týmto sa vymažú jej údaje</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
+    <string name="patcher_conflict_other_key_hint">Inštalovaná aplikácia vyzerá už upravená, ale s iným podpisovacím kľúčom. Ak si chcete zachovať jej údaje, importujte tento kľúč v %1$s a aplikáciu upravte znova. Bez kľúča aplikáciu najprv odinštalujte. Týmto sa vymažú jej údaje</string>
+    <string name="patcher_conflict_newer_hint">Android nemôže nahradiť nainštalovanú aplikáciu staršou verziou. Pre zachovanie údajov aplikujte rovnakú alebo novšiu verziu, prípadne aplikáciu najprv odinštalujte</string>
+    <string name="patcher_conflict_key_installed">Nainštalovaný kľúč</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Vytvorené pre %s, takže sa tu nemusí spustiť. Uložte to s cieľom nainštalovať na danom zariadení</string>
     <string name="patcher_installed_conflict_title">Vyžaduje sa odinštalovanie</string>
@@ -1163,6 +1174,7 @@ Rozmery obrázkov musia byť nasledovné:
     <string name="installer_action_open_shizuku">Otvoriť Shizuku</string>
     <string name="installer_hint_generic">Inštalácia zlyhala. Skúste to znova alebo s iným inštalátorom</string>
     <string name="installer_hint_conflict_system">Je nainštalovaná systémová aplikácia s týmto názvom balíka a systémové aplikácie sa nedajú odinštalovať. Upravte ju pod vlastným názvom balíka alebo ju namontujte pomocou rootov</string>
+    <string name="installer_hint_conflict_elsewhere">Pre iného používateľa tohto zariadenia alebo v inom profile, napríklad v pracovnom profile alebo súkromnom priestore, je nainštalovaná kopia tejto aplikácie s iným podpisom. Môže ísť aj o aplikáciu, ktorá bola odinštalovaná, ale jej údaje boli zachované. Pokračujte odstránením tejto kopie</string>
     <string name="installer_hint_conflict_permissions">Tieto aplikácie zdieľajú oprávnenia s touto aplikáciou a sú podpísané inak: %s. Odinštalujte ich alebo upravte túto aplikáciu pod vlastným názvom balíka</string>
     <string name="installer_hint_conflict_permissions_unremovable">Tieto aplikácie zdieľajú povolenia s touto aplikáciou a sú podpísané inak: %s. Niektoré sa odtiaľ nedajú odinštalovať, takže zaplatujte túto aplikáciu pod jej vlastným názvom balíka</string>
     <string name="installer_confirm_notification_title">Potvrďte inštaláciu</string>
@@ -1171,8 +1183,10 @@ Rozmery obrázkov musia byť nasledovné:
     <string name="installer_external_launched">Otvára sa %s...</string>
     <string name="installer_external_timeout">%s nepotvrdil inštaláciu. Skontrolujte danú aplikáciu a skúste to znova</string>
     <string name="installer_external_success">%s potvrdil úspešnú inštaláciu</string>
+    <string name="installer_unavailable_badge">Inštalátor je nedostupný</string>
     <string name="installer_unavailable_message">Vaš preferovaný inštalátor (%s) nie je dostupný. Môžete problém opraviť a skúsiť znova, alebo použiť štandardný inštalátor.</string>
     <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
+    <string name="installer_unavailable_ready">Inštaláciu môžete zopakovať</string>
     <string name="installer_choose_another">Vybrať iný inštalátor</string>
     <string name="installer_play_store_warning_title">Inštalovať ako Play Store?</string>
     <string name="installer_play_store_warning_message">Opravená aplikácia bude zaznamenaná ako nainštalovaná z Obchodu Play. To môže pomôcť službám, ako je Android Auto, rozpoznať ju ako aplikáciu z Obchodu Play, ale nie je to zaručené pre každú aplikáciu alebo zariadenie. Správanie sa môže líšiť v závislosti od verzie Androidu, ROM, značky zariadenia a kontrol špecifických pre aplikáciu</string>
@@ -1502,6 +1516,7 @@ Podrobnosti: %2$s"</string>
     <string name="filter">Filter</string>
     <string name="group">Zoskupiť</string>
     <string name="reset">Obnoviť</string>
+    <string name="reset_all">Obnoviť všetko</string>
     <string name="apply">Použiť</string>
     <string name="confirm">Potvrdiť</string>
     <string name="warning">Upozornenie</string>
@@ -1653,6 +1668,7 @@ Podrobnosti: %2$s"</string>
     <string name="update_completed">Aktualizácia nainštalovaná</string>
     <string name="install_update_manager_failed">Nepodarilo sa nainštalovať aktualizáciu</string>
     <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
+    <string name="manager_update_key_conflict">Inštalovaná aplikácia Morphe je podpísaná iným kľúčom, takže ju Android nemôže aktualizovať. Zálohujte ju v %1$s, odinštalujte ju a potom nainštalujte novú verziu z %2$s</string>
     <string name="installing_manager_update">Inštalácia aktualizácie…</string>
     <string name="installing_manager_update_hint">Morphe sa zatvorí, aby sa dokončila aktualizácia.</string>
     <string name="downloading_manager_update">Sťahovanie aktualizácie…</string>
