@@ -30,7 +30,16 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: ./gradlew :app:assembleRelease --stacktrace
       - name: Rename APK
-        run: mv app/build/outputs/apk/release/app-release.apk app/build/outputs/apk/release/ad-free-tube-setup-0.1.0.apk
+        run: |
+          apk_dir=app/build/outputs/apk/release
+          shopt -s nullglob
+          apks=("$apk_dir"/*-release.apk)
+          if (( ${#apks[@]} != 1 )); then
+            echo "Expected exactly one *-release.apk in $apk_dir; found ${#apks[@]}. Directory contents:" >&2
+            ls -la "$apk_dir" >&2 || true
+            exit 1
+          fi
+          mv -- "${apks[0]}" "$apk_dir/ad-free-tube-setup-0.1.0.apk"
       - name: Upload APK artifact
         uses: actions/upload-artifact@v6
         with:
